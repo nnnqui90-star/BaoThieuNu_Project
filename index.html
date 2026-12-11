@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thiếu Nữ – Báo điện tử</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Serif:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="asset/homepage.css">
+  <style>
+    /* Đảm bảo thuộc tính hidden luôn có tác dụng (hộp thông báo, tab sidebar) */
+    [hidden] { display: none !important; }
+  </style>
+</head>
+
+<body>
+  <div class="util">
+    <div class="w">
+      <div class="l"><span id="date"></span><span>Hồ Chí Minh · 28°C</span><a href="#">Bạn cần biết</a><a href="#">Tiện
+          ích</a><a href="#">Liên hệ</a></div>
+      <div class="r">Theo dõi báo trên <a href="#">YouTube</a><a href="#">Facebook</a><a href="#">TikTok</a></div>
+    </div>
+  </div>
+
+  <header class="w head">
+    <div class="hl">
+      <button class="burger" aria-label="Mở menu"><svg width="30" height="22" viewBox="0 0 30 22" fill="currentColor">
+          <rect width="30" height="3.5" rx="1" />
+          <rect y="9" width="22" height="3.5" rx="1" />
+          <rect y="18" width="30" height="3.5" rx="1" />
+        </svg></button>
+      <form class="search" onsubmit="return false" role="search"><svg width="20" height="20" viewBox="0 0 20 20"
+          fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="8.5" cy="8.5" r="6" />
+          <path d="M13 13l5 5" />
+        </svg><input type="search" placeholder="Tìm kiếm" aria-label="Tìm kiếm"></form>
+    </div>
+    <a href="#trang-chu" class="logo">Thiếu Nữ<small>Báo điện tử của tuổi mười tám</small></a>
+    <div class="hr"><a href="#">Quảng cáo <span class="dot y">★</span></a><a href="#">Đặt báo <span
+          class="dot y">▤</span></a><a href="#">Đăng nhập <span class="dot">●</span></a></div>
+  </header>
+
+  <nav aria-label="Chuyên mục">
+    <div class="w">
+      <ul id="menu"></ul>
+    </div>
+  </nav>
+
+  <div class="w">
+    <div class="ad">Vị trí quảng cáo</div>
+    <div class="main">
+      <main id="app"></main>
+
+      <aside class="side" aria-label="Tin mới và đọc nhiều">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Tin mới</button>
+          <button role="tab" aria-selected="false" aria-controls="p2" id="t2">Đọc nhiều</button>
+        </div>
+        <ul class="list" id="p1" role="tabpanel" aria-labelledby="t1"></ul>
+        <ul class="list vid" id="p2" role="tabpanel" aria-labelledby="t2" hidden></ul>
+      </aside>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="nt">
+    <div class="nbox">
+      <h2 id="nt">Thông báo</h2>
+      <p>Đây là trang web nội dung demo. Báo này không có thực, toàn bộ bài viết chỉ để minh họa.</p>
+      <dl>
+        <dt>Tên báo</dt>
+        <dd>Thiếu Nữ (bản demo)</dd>
+        <dt>Tính chất</dt>
+        <dd>Nội dung mô phỏng, không có thật</dd>
+        <dt>Thực hiện</dt>
+        <dd>Nguyễn Quỳnh Như, lớp 12B2</dd>
+      </dl><button type="button" id="ok">Đã hiểu, vào trang</button>
+    </div>
+  </div>
+  <footer>
+    <div class="w"><b>Thiếu Nữ</b> · Báo điện tử của tuổi mười tám<br>Email tòa soạn: toasoan@thieunu.example · © 2026
+      Thiếu Nữ. Bản giao diện mẫu, nội dung chỉ để minh họa.</div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Danh sách chuyên mục: [mã, tên hiển thị]. Mã phải trùng với mã ở đầu mỗi bài trong D. */
+      var C = [
+        ["thanh-xuan", "Thanh xuân"],
+        ["tuoi-18", "Tuổi 18"],
+        ["mua-thi", "Mùa thi"],
+        ["chon-tuong-lai", "Chọn tương lai"],
+        ["goc-hoc-duong", "Góc học đường"],
+        ["sau-cong-truong", "Sau cánh cổng trường"]
+      ];
+
+      /* Mỗi bài: [chuyên mục, tiêu đề, mô tả ngắn, nội dung (các đoạn cách nhau bằng dấu |)].
+         Ảnh đại diện của bài thứ N là images/bai-N.jpg
+         Ảnh trong thân bài: images/bai-N-01.jpg, bai-N-02.jpg, ... */
+      var D = [
+
+        // 4 BÀI TRÌNH CHIẾU LỚN BÊN TRÁI
+
+        [
+          "thanh-xuan",
+          "Thanh xuân dưới mái trường: Những ngày tháng không thể quay lại",
+          "Có những khoảnh khắc tưởng chừng bình thường nhưng lại trở thành ký ức đẹp nhất của tuổi học trò.",
+          "Những năm tháng cuối cấp luôn mang đến nhiều cảm xúc đặc biệt. Đó là những buổi học quen thuộc, những giờ ra chơi đầy tiếng cười và những lần cùng bạn bè ôn bài trước kỳ kiểm tra.|Thời gian trôi qua, mỗi người rồi sẽ bước đi trên một con đường riêng. Nhưng những kỷ niệm dưới mái trường vẫn luôn là một phần đáng trân trọng trong hành trình trưởng thành.|Thanh xuân không chỉ được tạo nên bởi những sự kiện lớn lao mà còn nằm trong những điều giản dị mà chúng ta từng trải qua mỗi ngày."
+        ],
+
+        [
+          "tuoi-18",
+          "Tuổi 18: Khi chúng ta bắt đầu học cách trưởng thành",
+          "Đứng trước những lựa chọn đầu đời, tuổi 18 là hành trình khám phá bản thân và học cách chịu trách nhiệm.",
+          "Tuổi 18 đánh dấu một cột mốc quan trọng trong cuộc đời mỗi người. Đây là khoảng thời gian chúng ta bắt đầu suy nghĩ nghiêm túc hơn về tương lai, ước mơ và những lựa chọn của bản thân.|Trưởng thành không có nghĩa là phải biết tất cả mọi thứ. Đó còn là khả năng lắng nghe, học hỏi, chấp nhận sai sót và cố gắng hoàn thiện chính mình.|Mỗi người có một hành trình riêng. Điều quan trọng là dám bước tiếp, giữ niềm tin và không ngừng khám phá những khả năng của bản thân."
+        ],
+
+        [
+          "mua-thi",
+          "Mùa thi cuối cấp: Hành trình chinh phục ước mơ",
+          "Những ngày tháng ôn luyện đang đến gần, học sinh lớp 12 bước vào chặng đường quan trọng của năm học.",
+          "Năm cuối cấp là khoảng thời gian học sinh phải đối mặt với nhiều thử thách trong học tập. Kỳ thi tốt nghiệp THPT không chỉ đòi hỏi kiến thức mà còn cần sự chuẩn bị kỹ lưỡng và tinh thần kiên trì.|Để ôn thi hiệu quả, học sinh nên xây dựng thời gian biểu phù hợp, phân chia kiến thức theo từng môn và thường xuyên luyện tập các dạng bài.|Mỗi giờ học tập nghiêm túc hôm nay đều góp phần tạo nên hành trang cho ngày mai. Hãy kiên trì với mục tiêu và tin tưởng vào những nỗ lực của mình."
+        ],
+
+        [
+          "chon-tuong-lai",
+          "Đứng trước ngưỡng cửa đại học: Chọn ngành hay chọn trường?",
+          "Lựa chọn ngành học và trường đại học là một trong những quyết định quan trọng đối với học sinh cuối cấp.",
+          "Khi đứng trước ngưỡng cửa đại học, nhiều học sinh không khỏi băn khoăn giữa việc lựa chọn ngành học yêu thích và ngôi trường mong muốn.|Một quyết định phù hợp cần dựa trên sở thích, năng lực, điều kiện gia đình và thông tin về chương trình đào tạo. Học sinh cũng nên tìm hiểu cơ hội nghề nghiệp để có cái nhìn thực tế hơn.|Không có một con đường duy nhất dành cho tất cả mọi người. Điều quan trọng là hiểu rõ bản thân và lựa chọn hướng đi phù hợp với mục tiêu lâu dài."
+        ],
+
+        // 05. GÓC HỌC ĐƯỜNG
+
+        [
+          "goc-hoc-duong",
+          "Điều chúng ta chưa kịp nói với thầy cô",
+          "Đằng sau mỗi bài giảng là sự tận tâm và những lời động viên thầm lặng của người thầy.",
+          "Trong suốt những năm tháng học tập, thầy cô không chỉ truyền đạt kiến thức mà còn đồng hành cùng học sinh qua nhiều giai đoạn trưởng thành.|Đôi khi, một lời động viên đúng lúc hay một lời nhắc nhở chân thành cũng có thể trở thành động lực để học sinh cố gắng hơn.|Khi năm học cuối cấp dần khép lại, những lời cảm ơn dành cho thầy cô càng trở nên ý nghĩa. Bởi có những điều bình dị chỉ khi sắp rời xa chúng ta mới nhận ra giá trị."
+        ],
+
+        [
+          "goc-hoc-duong",
+          "Lớp học cuối cấp và những câu chuyện không thể quên",
+          "Từ những giờ kiểm tra đến những buổi sinh hoạt, mỗi khoảnh khắc đều góp phần tạo nên ký ức tuổi học trò.",
+          "Mỗi lớp học đều có những câu chuyện riêng. Đó là những lần cùng nhau giải bài tập, những buổi trực nhật hay những tiết học tràn ngập tiếng cười.|Có thể sau khi tốt nghiệp, mỗi người sẽ có một môi trường học tập và cuộc sống khác nhau. Nhưng những kỷ niệm về tập thể lớp vẫn luôn là điều đáng nhớ.|Một năm học cuối cùng không chỉ là hành trình hoàn thành chương trình học mà còn là cơ hội để mỗi người trân trọng hơn những người đang đồng hành bên cạnh mình."
+        ],
+
+        // 06. SAU CÁNH CỔNG TRƯỜNG
+
+        [
+          "sau-cong-truong",
+          "Sau cánh cổng trường: Những hành trình mới đang chờ đón",
+          "Tốt nghiệp không phải là kết thúc mà là khởi đầu cho một chặng đường mới với nhiều cơ hội.",
+          "Sau khi rời khỏi mái trường phổ thông, học sinh sẽ bước vào một môi trường mới với nhiều trải nghiệm khác biệt.|Đại học, học nghề hay lựa chọn những hướng đi khác đều có thể trở thành cơ hội để mỗi người phát triển bản thân. Mỗi con đường đều cần sự chủ động và tinh thần học hỏi.|Dù tương lai có nhiều thay đổi, những kiến thức và kỷ niệm tích lũy trong những năm tháng học đường vẫn sẽ là hành trang quý giá."
+        ],
+
+        [
+          "sau-cong-truong",
+          "Những kỹ năng cần chuẩn bị trước khi trở thành sinh viên",
+          "Tự học, quản lý thời gian và giao tiếp là những kỹ năng quan trọng trong môi trường mới.",
+          "Bước vào đại học đồng nghĩa với việc học sinh cần chủ động hơn trong học tập và sinh hoạt.|Quản lý thời gian, làm việc nhóm, giao tiếp và tự tìm kiếm kiến thức là những kỹ năng hữu ích giúp sinh viên thích nghi với môi trường mới.|Việc rèn luyện những kỹ năng này từ khi còn học phổ thông sẽ giúp mỗi người tự tin hơn khi bắt đầu hành trình trưởng thành."
+        ]
+      ];
+
+      var A = D.map(function (r, i) { return { id: "bai-" + (i + 1), c: r[0], t: r[1], s: r[2], b: r[3] || "" } });
+      var cn = {}; C.forEach(function (c) { cn[c[0]] = c[1] });
+      var app = document.getElementById("app");
+      function by(id) { return A.filter(function (a) { return a.id === id })[0] }
+      /* pick: lấy bài theo số thứ tự (1 = bài đầu). Số không tồn tại sẽ bị bỏ qua, không gây lỗi. */
+      function pick(n) { return n.map(function (i) { return A[i - 1] }).filter(Boolean) }
+      function lk(a) { return "#" + a.id }
+      function ph(a) { return '<div class="ph"><img src="images/' + a.id + '.jpg" alt="" loading="lazy"></div>' }
+      function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML }
+      function grid(l) { return '<div class="four">' + l.map(function (a) { return '<article><a class="pic" href="' + lk(a) + '">' + ph(a) + '</a><a href="' + lk(a) + '"><h3>' + a.t + '</h3></a></article>' }).join("") + '</div>' }
+      function sec(c) { return '<div class="sechead"><h2><a href="#' + c + '">' + cn[c] + '</a></h2></div>' + grid(A.filter(function (a) { return a.c === c }).slice(0, 4)) }
+      function slide(h) { return '<article class="hero slide"><a href="' + lk(h) + '">' + ph(h) + '</a><div class="t"><a href="' + lk(h) + '"><h1>' + h.t + '</h1></a><p>' + h.s + '</p></div></article>' }
+      var tm;
+      function initSlides() {
+        clearInterval(tm); var box = document.getElementById("slides"); if (!box) return; var s = box.querySelectorAll(".slide"), b = box.querySelectorAll(".dots button"), i = 0, pause = false;
+        function go(n) { i = (n + s.length) % s.length; s.forEach(function (x, j) { x.classList.toggle("on", j === i) }); b.forEach(function (x, j) { if (j === i) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current") }) }
+        b.forEach(function (x, j) { x.addEventListener("click", function () { go(j) }) });
+        box.addEventListener("mouseenter", function () { pause = true }); box.addEventListener("mouseleave", function () { pause = false });
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) tm = setInterval(function () { if (!pause) go(i + 1) }, 4500);
+        go(0)
+      }
+      function home() {
+        return '<div class="slides" id="slides">' + pick([1, 2, 3, 4]).map(slide).join("") +
+          '<div class="dots">' + [0, 1, 2, 3].map(function (i) { return '<button type="button" aria-label="Tin ' + (i + 1) + '"></button>' }).join("") + '</div></div>' +
+          '<div class="three">' + pick([5, 6, 7]).map(function (a) { return '<article><a href="' + lk(a) + '"><h2>' + a.t + '</h2></a><p>' + a.s + '</p></article>' }).join("") + '</div>' +
+          sec("goc-hoc-duong") + sec("sau-cong-truong")
+      }
+      function rows(l) { return l.length ? l.map(function (a) { return '<article class="row"><a href="' + lk(a) + '">' + ph(a) + '</a><div><span class="k">' + cn[a.c] + '</span><a href="' + lk(a) + '"><h3>' + a.t + '</h3></a><p>' + a.s + '</p></div></article>' }).join("") : '<p>Không có bài phù hợp.</p>' }
+      function cat(c) { return '<h1 class="ct">' + cn[c] + '</h1>' + rows(A.filter(function (a) { return a.c === c })) }
+      /* VIDEO: điền đường dẫn theo mã bài. Bài nào không có ở đây thì không hiện khung video. */
+      var V = {
+        "bai-1": "videos/bai-1.mp4",
+        "bai-2": "https://www.youtube.com/watch?v=XGrvLJG8tuM&list=RDFN7ALfpGxiI&index=6",
+        "bai-3": "https://www.youtube.com/watch?v=SlQR9iu09bQ"
+      };
+      function vid(a) {
+        var u = V[a.id]; if (!u) return ""; var y = u.match(/(?:youtu[.]be[/]|v=|embed[/])([A-Za-z0-9_-]{11})/);
+        return '<div class="vid">' + (y ? '<iframe src="https://www.youtube.com/embed/' + y[1] + '" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>' : '<video controls preload="metadata" src="' + u + '"></video>') + '</div>'
+      }
+
+      /* Ảnh trong bài: images/bai-N-01.jpg, bai-N-02.jpg ... (tối đa MAXI ảnh, thiếu ảnh nào thì tự ẩn).
+         Ảnh thứ k được chèn sau đoạn văn thứ k; nếu ảnh nhiều hơn đoạn văn thì xếp nốt ở cuối bài. */
+      var MAXI = 6;
+      function exImg(a, k) {
+        var n = ("0" + k).slice(-2);
+        return '<div class="ph ex"><img src="images/' + a.id + '-' + n + '.jpg" alt="" loading="lazy"></div>';
+      }
+      function art(a) {
+        var ps = (a.b || "Nội dung chi tiết của bài viết sẽ được cập nhật tại đây.").split("|");
+        var b = ps.map(function (p, i) {
+          return "<p>" + p + "</p>" + (i < MAXI ? exImg(a, i + 1) : "");
+        }).join("");
+        for (var k = ps.length + 1; k <= MAXI; k++) b += exImg(a, k);
+        var r = A.filter(function (x) { return x.c === a.c && x !== a }).slice(0, 4);
+        return '<article class="art"><div class="crumb"><a href="#' + a.c + '">' + cn[a.c] + '</a></div><h1>' + a.t + '</h1><p class="lead">' + a.s + '</p>' + ph(a) + vid(a) + b + '</article>' + (r.length ? '<div class="sechead"><h2>Bài liên quan</h2></div>' + grid(r) : "")
+      }
+
+      document.getElementById("menu").innerHTML = '<li><a href="#trang-chu" data-h="trang-chu" aria-label="Trang chủ"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></a></li>' + C.map(function (c) { return '<li><a href="#' + c[0] + '" data-h="' + c[0] + '">' + c[1] + '</a></li>' }).join("");
+      function side(id, n) { document.getElementById(id).innerHTML = pick(n).map(function (a) { return '<li><a href="' + lk(a) + '">' + a.t + '</a></li>' }).join("") }
+      side("p1", [1, 2, 3, 4, 5, 6, 7, 8]);
+      side("p2", [3, 1, 5, 7, 2]);
+      function route() {
+        var h = location.hash.slice(1), a = by(h), html, ttl = "Thiếu Nữ – Báo điện tử", cur = "trang-chu";
+        if (a) { html = art(a); ttl = a.t + " – Thiếu Nữ"; cur = a.c } else if (cn[h]) { html = cat(h); ttl = cn[h] + " – Thiếu Nữ"; cur = h } else html = home();
+        app.innerHTML = html; document.title = ttl; initSlides();
+        document.querySelectorAll("#menu a").forEach(function (x) { if (x.dataset.h === cur) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current") });
+        window.scrollTo(0, 0)
+      }
+      window.addEventListener("hashchange", route); route();
+
+      /* Ảnh/video lỗi (không tồn tại) thì tự xóa; ảnh phụ trong bài xóa luôn cả khung .ex */
+      document.addEventListener("error", function (e) {
+        var g = e.target.tagName;
+        if (g === "IMG") { var w = e.target.closest(".ex"); (w || e.target).remove(); }
+        else if (g === "VIDEO" && e.target.closest(".vid")) e.target.closest(".vid").remove()
+      }, true);
+
+      document.querySelector(".search").addEventListener("submit", function (e) {
+        e.preventDefault(); var q = this.querySelector("input").value.trim(); if (!q) return;
+        var l = A.filter(function (a) { return (a.t + " " + a.s).toLowerCase().indexOf(q.toLowerCase()) > -1 });
+        app.innerHTML = '<h1 class="ct">Kết quả cho “' + esc(q) + '”</h1>' + rows(l); window.scrollTo(0, 0)
+      });
+      var md = document.getElementById("notice"), ok = document.getElementById("ok");
+      function closeN() { md.hidden = true; document.body.style.overflow = "" }
+      ok.addEventListener("click", closeN); md.addEventListener("click", function (e) { if (e.target === md) closeN() });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !md.hidden) closeN() });
+      document.body.style.overflow = "hidden"; ok.focus();
+      var d = new Date(), n = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+      document.getElementById("date").textContent = n[d.getDay()] + ", " + d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
+      var t = [document.getElementById("t1"), document.getElementById("t2")], p = [document.getElementById("p1"), document.getElementById("p2")];
+      t.forEach(function (b, i) { b.addEventListener("click", function () { t.forEach(function (x, j) { x.setAttribute("aria-selected", i === j); p[j].hidden = i !== j; }); }); });
+    })();
+  </script>
+</body>
+
+</html>
