@@ -26,11 +26,6 @@
 
   <header class="w head">
     <div class="hl">
-      <button class="burger" aria-label="Mở menu"><svg width="30" height="22" viewBox="0 0 30 22" fill="currentColor">
-          <rect width="30" height="3.5" rx="1" />
-          <rect y="9" width="22" height="3.5" rx="1" />
-          <rect y="18" width="30" height="3.5" rx="1" />
-        </svg></button>
       <form class="search" onsubmit="return false" role="search"><svg width="20" height="20" viewBox="0 0 20 20"
           fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="8.5" cy="8.5" r="6" />
@@ -39,7 +34,7 @@
     </div>
     <a href="#trang-chu" class="logo">Thiếu Nữ<small>Báo điện tử của tuổi mười tám</small></a>
     <div class="hr"><a href="#">Quảng cáo <span class="dot y">★</span></a><a href="#">Đặt báo <span
-          class="dot y">▤</span></a><a href="#">Đăng nhập <span class="dot">●</span></a></div>
+          class="dot y">▤</span></a></div>
   </header>
 
   <nav aria-label="Chuyên mục">
@@ -192,15 +187,9 @@
       }
       function rows(l) { return l.length ? l.map(function (a) { return '<article class="row"><a href="' + lk(a) + '">' + ph(a) + '</a><div><span class="k">' + cn[a.c] + '</span><a href="' + lk(a) + '"><h3>' + a.t + '</h3></a><p>' + a.s + '</p></div></article>' }).join("") : '<p>Không có bài phù hợp.</p>' }
       function cat(c) { return '<h1 class="ct">' + cn[c] + '</h1>' + rows(A.filter(function (a) { return a.c === c })) }
-      /* VIDEO: điền đường dẫn theo mã bài. Bài nào không có ở đây thì không hiện khung video. */
-      var V = {
-        "bai-1": "videos/bai-1.mp4",
-        "bai-2": "https://www.youtube.com/watch?v=XGrvLJG8tuM&list=RDFN7ALfpGxiI&index=6",
-        "bai-3": "https://www.youtube.com/watch?v=SlQR9iu09bQ"
-      };
+      /* VIDEO: tự nhận file videos/bai-N.mp4 (N là số thứ tự bài). Bài nào không có file thì tự ẩn khung video. */
       function vid(a) {
-        var u = V[a.id]; if (!u) return ""; var y = u.match(/(?:youtu[.]be[/]|v=|embed[/])([A-Za-z0-9_-]{11})/);
-        return '<div class="vid">' + (y ? '<iframe src="https://www.youtube.com/embed/' + y[1] + '" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>' : '<video controls preload="metadata" src="' + u + '"></video>') + '</div>'
+        return '<div class="vid"><video controls preload="metadata" src="videos/' + a.id + '.mp4"></video></div>'
       }
 
       /* Ảnh trong bài: images/bai-N-01.jpg, bai-N-02.jpg ... (tối đa MAXI ảnh, thiếu ảnh nào thì tự ẩn).
@@ -231,7 +220,7 @@
         document.querySelectorAll("#menu a").forEach(function (x) { if (x.dataset.h === cur) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current") });
         window.scrollTo(0, 0)
       }
-      window.addEventListener("hashchange", route); route();
+      window.addEventListener("hashchange", function () { var i = document.querySelector(".search input"); if (i) i.value = ""; route() }); route();
 
       /* Ảnh/video lỗi (không tồn tại) thì tự xóa; ảnh phụ trong bài xóa luôn cả khung .ex */
       document.addEventListener("error", function (e) {
@@ -240,11 +229,20 @@
         else if (g === "VIDEO" && e.target.closest(".vid")) e.target.closest(".vid").remove()
       }, true);
 
-      document.querySelector(".search").addEventListener("submit", function (e) {
-        e.preventDefault(); var q = this.querySelector("input").value.trim(); if (!q) return;
-        var l = A.filter(function (a) { return (a.t + " " + a.s).toLowerCase().indexOf(q.toLowerCase()) > -1 });
-        app.innerHTML = '<h1 class="ct">Kết quả cho “' + esc(q) + '”</h1>' + rows(l); window.scrollTo(0, 0)
-      });
+      /* Tìm kiếm theo tên bài: không phân biệt hoa thường, gõ không dấu vẫn tìm được (vd "thanh xuan"),
+         nhiều từ thì bài phải chứa đủ tất cả các từ. Kết quả hiện ngay khi gõ; xóa ô tìm kiếm thì về lại trang đang xem. */
+      function norm(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase() }
+      var si = document.querySelector(".search input");
+      function doSearch(scroll) {
+        var q = si.value.trim();
+        if (!q) { route(); return }
+        var ws = norm(q).split(/\s+/);
+        var l = A.filter(function (a) { var t = norm(a.t); return ws.every(function (w) { return t.indexOf(w) > -1 }) });
+        app.innerHTML = '<h1 class="ct">Kết quả cho “' + esc(q) + '”</h1>' + rows(l);
+        if (scroll) window.scrollTo(0, 0)
+      }
+      si.addEventListener("input", function () { doSearch(false) });
+      document.querySelector(".search").addEventListener("submit", function (e) { e.preventDefault(); doSearch(true) });
       var md = document.getElementById("notice"), ok = document.getElementById("ok");
       function closeN() { md.hidden = true; document.body.style.overflow = "" }
       ok.addEventListener("click", closeN); md.addEventListener("click", function (e) { if (e.target === md) closeN() });
